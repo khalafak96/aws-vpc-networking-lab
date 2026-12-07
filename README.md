@@ -65,5 +65,3 @@ curl --noproxy '*' -4 -sS --connect-timeout 3 --max-time 4 \
   -o /dev/null https://1.1.1.1/
 echo "curl exit: $?"
 ```
-
-The listener was stopped after testing. The lab used no EC2 instances, NAT gateways, or public IPv4 allocations. See [CloudShell pricing](https://aws.amazon.com/cloudshell/pricing/) and [CloudShell VPC networking](https://docs.aws.amazon.com/cloudshell/latest/userguide/using-cshell-in-vpc.html).
