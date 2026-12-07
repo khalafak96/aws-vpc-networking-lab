@@ -33,4 +33,37 @@ flowchart LR
 
 Deployed in Ohio (`us-east-2`), with both subnets in `us-east-2a`. AWS CLI verification confirmed that both subnets were available, each was explicitly associated with its route table, and all routes shown above were active. Automatic public IPv4 assignment was disabled on both subnets.
 
-Verification covered the AWS configuration. Live packet tests are pending.
+## Live connectivity tests
+
+Tested on December 7, 2026, using two temporary AWS CloudShell VPC environments in the same Availability Zone. AWS reported private addresses `10.0.1.27` (public subnet) and `10.0.2.199` (private subnet), with no public IPv4 address on either environment.
+
+| Test | Observed result | Interpretation |
+| --- | --- | --- |
+| Public subnet → private subnet, TCP 18080 | HTTP `200`, body `vpc-lab-private-ok`, curl exit `0` | A live request and response crossed the subnet boundary. The server log recorded the request from `10.0.1.27`. |
+| Private subnet → `1.1.1.1:443` | Connection timed out, curl exit `28` | Consistent with the verified local-only private route table. |
+| Public subnet → `1.1.1.1:443` | Connection timed out, curl exit `28` | CloudShell had a private IPv4 address only. The public subnet's default route was verified in AWS. Successful public IPv4 egress remains untested. |
+
+To reproduce the cross-subnet test, open a CloudShell VPC environment in each subnet. Both test environments used the lab VPC's existing default security group. On the private probe, start an HTTP server that serves only a test file:
+
+```bash
+mkdir -p /tmp/vpc-probe
+printf 'vpc-lab-private-ok\n' > /tmp/vpc-probe/index.html
+python3 -m http.server 18080 --bind 0.0.0.0 --directory /tmp/vpc-probe
+```
+
+From the public probe, substitute the private probe's current IP address:
+
+```bash
+curl --noproxy '*' -4 -fsS --connect-timeout 3 --max-time 5 \
+  -w 'HTTP %{http_code}\n' http://10.0.2.199:18080/
+```
+
+Run the following from either probe to reproduce the IPv4 egress check:
+
+```bash
+curl --noproxy '*' -4 -sS --connect-timeout 3 --max-time 4 \
+  -o /dev/null https://1.1.1.1/
+echo "curl exit: $?"
+```
+
+The listener was stopped after testing. The lab used no EC2 instances, NAT gateways, or public IPv4 allocations. See [CloudShell pricing](https://aws.amazon.com/cloudshell/pricing/) and [CloudShell VPC networking](https://docs.aws.amazon.com/cloudshell/latest/userguide/using-cshell-in-vpc.html).
