@@ -1,6 +1,6 @@
 # AWS VPC Networking Lab
 
-This lab designs an AWS Virtual Private Cloud (VPC) with a public subnet and an isolated private subnet. The examples below trace expected IPv4 traffic for the proposed design.
+This lab builds an AWS Virtual Private Cloud (VPC) with a public subnet and an isolated private subnet. The examples below trace expected IPv4 traffic through the deployed configuration.
 
 ## Network diagram
 
@@ -31,4 +31,6 @@ flowchart LR
 
 ## Lab status
 
-Design documented. AWS deployment and connectivity tests are pending.
+Deployed in Ohio (`us-east-2`), with both subnets in `us-east-2a`. AWS CLI verification confirmed that both subnets were available, each was explicitly associated with its route table, and all routes shown above were active. Automatic public IPv4 assignment was disabled on both subnets.
+
+Verification covered the AWS configuration. Live packet tests are pending.
