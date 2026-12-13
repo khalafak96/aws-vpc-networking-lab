@@ -2,6 +2,8 @@
 
 This lab builds an AWS Virtual Private Cloud (VPC) with a public subnet and an isolated private subnet. The examples below trace expected IPv4 traffic through the deployed configuration.
 
+The [EC2 Web Server and Connectivity Lab](ec2-web-lab/README.md) adds a workload to the public subnet and verifies inbound HTTP from a client outside the VPC.
+
 ## Network diagram
 
 ```mermaid
