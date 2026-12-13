@@ -4,6 +4,8 @@ This lab builds an AWS Virtual Private Cloud (VPC) with a public subnet and an i
 
 The [EC2 Web Server and Connectivity Lab](ec2-web-lab/README.md) adds a workload to the public subnet and verifies inbound HTTP from a client outside the VPC.
 
+The [Private S3 Access Lab](private-s3-lab/README.md) gives the private subnet a route to one S3 test object through a gateway endpoint.
+
 ## Network diagram
 
 ```mermaid
