@@ -22,3 +22,5 @@ Client IPv4 → internet gateway → EC2 security group → Nginx on TCP 80
 | Session Manager shell | The instance registered as `Online`. An interactive shell was unverified because the local Session Manager plugin was unavailable. |
 
 When finished with the lab, terminate the instance and remove its dedicated security group and instance profile role if they are no longer needed. The VPC is shared with the original networking lab.
+
+After testing, the instance was terminated and its root volume, security group, and IAM instance profile and role were removed to stop ongoing lab usage.

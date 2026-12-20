@@ -33,3 +33,5 @@ Verified December 13, 2026.
 ## Cost and cleanup
 
 The gateway endpoint has no additional hourly charge. The temporary EC2 probe, S3 requests, and S3 storage are usage that can consume Free plan credits. Terminate the probe after collecting its output. Remove the lab endpoint, bucket and object, and dedicated IAM and security group resources when the lab is no longer needed.
+
+After testing, the temporary probes were terminated, and the endpoint, test object, bucket, security group, and IAM instance profile and role were removed.
