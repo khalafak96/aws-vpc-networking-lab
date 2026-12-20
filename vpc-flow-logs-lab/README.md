@@ -58,3 +58,5 @@ The two accepted records correspond to successful HTTP requests. The rejected re
 ## Cost and cleanup
 
 CloudWatch Logs ingestion and storage can use promotional credits on the AWS Free plan. Short retention reduces stored data. Delete the flow log when monitoring is no longer needed to stop new ingestion, then remove its dedicated log group and IAM delivery role if no longer required.
+
+After verification, the flow log, its log group, and its delivery role were deleted to prevent ongoing monitoring usage.
