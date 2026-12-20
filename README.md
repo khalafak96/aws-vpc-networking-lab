@@ -6,6 +6,8 @@ The [EC2 Web Server and Connectivity Lab](ec2-web-lab/README.md) adds a workload
 
 The [Private S3 Access Lab](private-s3-lab/README.md) gives the private subnet a route to one S3 test object through a gateway endpoint.
 
+The [VPC Flow Logs Lab](vpc-flow-logs-lab/README.md) captures accepted and rejected network flows and delivers them to Amazon CloudWatch Logs.
+
 ## Network diagram
 
 ```mermaid
