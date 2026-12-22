@@ -8,6 +8,8 @@ The [Private S3 Access Lab](private-s3-lab/README.md) gives the private subnet a
 
 The [VPC Flow Logs Lab](vpc-flow-logs-lab/README.md) captures accepted and rejected network flows and delivers them to Amazon CloudWatch Logs.
 
+The [IAM Roles and Policies Lab](iam-roles-policies-lab/README.md) demonstrates least-privilege VPC inventory access and verifies how IAM and project-level policies affect authorization.
+
 ## Network diagram
 
 ```mermaid

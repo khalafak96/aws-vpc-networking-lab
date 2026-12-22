@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadVpcInventory",
+      "Effect": "Allow",
+      "Action": "ec2:DescribeVpcs",
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyVpcDeletion",
+      "Effect": "Deny",
+      "Action": "ec2:DeleteVpc",
+      "Resource": "*"
+    }
+  ]
+}
